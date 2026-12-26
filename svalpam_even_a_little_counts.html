@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#254b36">
+  <meta name="description" content="A personal note for a hard season, with honest words and small steps that can fit inside an ordinary day.">
+  <title>Even a Little Counts — a note for a hard season</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f0df;
+      --paper-deep: #315b42;
+      --white: #fffefa;
+      --ink: #26362e;
+      --muted: #56685d;
+      --line: #d5dfd3;
+      --green: #315b45;
+      --green-dark: #234633;
+      --green-mid: #79977f;
+      --green-pale: #e7efe5;
+      --sage: #becdbb;
+      --warm: #e2bd7c;
+      --rose-pale: #f6ece8;
+      --rose-ink: #653a32;
+      --shadow: 0 18px 50px rgba(38, 54, 46, .08);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background-color: #203a2b; background-image: linear-gradient(rgba(20,32,21,.23), rgba(20,32,21,.34)), url("autumn-forest-background.png"); background-position: center center; background-size: cover; background-attachment: fixed; color: var(--ink); font: 17px/1.72 var(--sans); }
+    a { color: var(--green-dark); text-underline-offset: 3px; }
+    a:hover { color: #173c27; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #a57539; outline-offset: 3px; }
+    .skip { position: absolute; top: -60px; left: 14px; z-index: 5; padding: 10px 14px; background: white; }
+    .skip:focus { top: 12px; }
+    .topline { height: 8px; background: linear-gradient(90deg, #345c45, #80977c 58%, #d5bd97); }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { position: relative; padding: 64px 0 46px; overflow: hidden; color: #f8f2e4; background: linear-gradient(100deg, rgba(18,42,27,.86), rgba(22,42,26,.57)); }
+    .eyebrow { margin: 0 0 15px; color: var(--green); font-size: .78rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.16; }
+    h1 { max-width: 760px; margin: 0 0 20px; color: #fff8e9; font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -.045em; }
+    .hero-copy { max-width: 690px; color: #e1e9db; font-size: 1.12rem; }
+    .hero-copy p { margin: 0 0 14px; }
+    .hero-note { display: flex; gap: 14px; align-items: flex-start; max-width: 760px; margin-top: 28px; padding: 18px 20px; border-left: 3px solid #d7b26e; background: rgba(246,240,223,.12); color: #f8f2e4; box-shadow: 0 8px 24px rgba(12,30,20,.12); }
+    .hero-note .mark { color: #e2bd7c; font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; }
+    .hero-note p { margin: 0; }
+    header > .fall-branch { position: absolute; top: 8px; right: max(2vw, calc((100vw - 1120px) / 2)); width: min(24vw, 250px); height: auto; opacity: .78; pointer-events: none; }
+    header .eyebrow { color: #e2bd7c; }
+    .layout { display: grid; grid-template-columns: 225px minmax(0, 1fr); gap: 54px; align-items: start; padding: 22px 0 70px; }
+    nav { position: sticky; top: 20px; padding: 20px 10px; border-top: 1px solid rgba(236,228,205,.28); background: rgba(24,46,30,.76); backdrop-filter: blur(4px); }
+    nav h2 { margin: 0 0 10px; font: 700 .78rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #e2bd7c; }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav li { margin: 2px 0; }
+    nav a { display: block; padding: 7px 9px; color: #e2e9df; text-decoration: none; font-size: .92rem; border-left: 2px solid transparent; }
+    nav a:hover, nav a:focus-visible { color: #fff8e9; background: rgba(255,255,255,.1); border-left-color: #e2bd7c; }
+    main { min-width: 0; padding: 24px 42px 12px; background: var(--paper); box-shadow: 0 22px 70px rgba(9,27,17,.23); }
+    section { padding: 39px 0; border-top: 1px solid var(--line); }
+    section:first-child { border-top: 0; padding-top: 20px; }
+    h2 { margin: 0 0 15px; font-size: clamp(2rem, 4.4vw, 2.8rem); letter-spacing: -.025em; }
+    h3 { margin: 26px 0 8px; font-size: 1.55rem; }
+    p { margin: 0 0 15px; }
+    .lead { max-width: 760px; color: var(--muted); font-size: 1.08rem; }
+    .soft { color: var(--muted); }
+    .path { margin: 26px 0 12px; padding: 0; list-style: none; counter-reset: path; }
+    .path li { position: relative; margin-left: 14px; padding: 0 0 25px 34px; border-left: 1px solid #aabca9; counter-increment: path; }
+    .path li:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .path li::before { content: counter(path); position: absolute; left: -15px; top: 0; display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid #aabca9; border-radius: 50%; background: var(--paper); color: var(--green-dark); font-size: .82rem; font-weight: 700; }
+    .path strong { display: block; margin-bottom: 2px; color: var(--green-dark); }
+    .path span { display: block; color: var(--muted); }
+    .prompt { margin: 22px 0; padding: 20px 22px; background: var(--green-pale); border-radius: 2px 13px 13px 2px; }
+    .prompt p:last-child { margin-bottom: 0; }
+    .prompt strong { color: var(--green-dark); }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px; margin-top: 24px; }
+    .plain-block { padding-top: 15px; border-top: 2px solid var(--sage); }
+    .plain-block h3 { margin-top: 0; }
+    .plain-block p:last-child, .plain-block ul:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 1.3em; }
+    li { margin: 7px 0; }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { position: relative; padding-left: 28px; }
+    .checklist li::before { content: "•"; position: absolute; left: 7px; color: var(--green); font-size: 1.25rem; line-height: 1.3; }
+    .small-action { margin: 10px 0 0; padding: 10px 13px; background: #eef1e9; color: var(--green-dark); font-size: .95rem; }
+    .small-action b { font-weight: 700; }
+    .action-buttons { display: flex; flex-wrap: wrap; gap: 9px; margin: 17px 0; }
+    .action-buttons button { padding: 9px 13px; color: var(--green-dark); background: var(--white); border: 1px solid #b8c8b7; border-radius: 999px; font-size: .92rem; }
+    .action-buttons button:hover { background: var(--green-pale); }
+    .tracker { margin-top: 22px; padding: 22px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .tracker-count { color: var(--green-dark); font-size: 1.08rem; font-weight: 700; }
+    .tracker-help, #save-status { color: var(--muted); font-size: .9rem; }
+    .win-form { display: flex; gap: 9px; margin: 17px 0 12px; }
+    .win-form input { min-width: 0; flex: 1; padding: 11px 13px; border: 1px solid #b7c5b4; background: #fffefa; color: var(--ink); }
+    .win-form button { padding: 10px 16px; border: 0; background: var(--green); color: white; }
+    .win-form button:hover { background: var(--green-dark); }
+    #wins { margin: 0; padding-left: 1.2em; }
+    #wins li { color: var(--muted); }
+    .remove-win { margin-left: 9px; padding: 2px 7px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: .78rem; }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 24px 0; }
+    .day { min-height: 106px; padding: 11px 10px; background: rgba(255,254,250,.7); border-top: 2px solid var(--sage); }
+    .day b { display: block; margin-bottom: 5px; color: var(--green-dark); font-size: .85rem; }
+    .day span { color: var(--muted); font-size: .82rem; line-height: 1.4; }
+    .crisis { margin: 18px 0 0; padding: 23px 25px; background: var(--rose-pale); border-left: 4px solid #a45b49; color: var(--rose-ink); }
+    .crisis h2 { font-size: 2rem; }
+    .crisis p:last-child { margin-bottom: 0; }
+    .crisis a { font-weight: 700; }
+    .fuzzy-trigger { position: fixed; right: 24px; bottom: 24px; z-index: 20; isolation: isolate; display: grid; place-items: center; width: 112px; height: 104px; padding: 28px 12px 10px; border: 0; background: transparent; color: #fffaf2; filter: drop-shadow(0 5px 9px rgba(31,39,25,.28)); font: 700 .84rem/1.1 var(--sans); text-align: center; }
+    .fuzzy-trigger::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(145deg, #c66c76, #95424f); clip-path: path("M56 100 C47 90 5 64 5 34 C5 1 42 -3 56 22 C70 -3 107 1 107 34 C107 64 65 90 56 100 Z"); content: ""; }
+    .fuzzy-trigger:hover { transform: translateY(-3px); }
+    .fuzzy-dialog { width: min(900px, calc(100% - 28px)); max-height: min(90vh, 900px); padding: 0; border: 1px solid #d8c9aa; background: #f8f3e8; color: var(--ink); box-shadow: 0 25px 80px rgba(8,20,12,.4); }
+    .fuzzy-dialog::backdrop { background: rgba(15,27,18,.74); backdrop-filter: blur(4px); }
+    .fuzzy-inner { padding: clamp(18px, 4vw, 34px); }
+    .fuzzy-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .fuzzy-head h2 { margin-bottom: 7px; }
+    .fuzzy-close { flex: 0 0 auto; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: #fffefa; color: var(--green-dark); font-size: 1.3rem; }
+    .fuzzy-intro { color: var(--muted); }
+    .fuzzy-picker { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 18px; padding: 10px 14px; background: var(--green); color: white; cursor: pointer; }
+    .fuzzy-picker input { width: 1px; height: 1px; overflow: hidden; opacity: 0; position: absolute; }
+    .fuzzy-stage { display: grid; grid-template-columns: 46px minmax(0,1fr) 46px; align-items: center; gap: 12px; }
+    .fuzzy-nav { width: 46px; height: 46px; border: 1px solid #b9c4b5; border-radius: 50%; background: #fffefa; color: var(--green-dark); font-size: 1.2rem; }
+    .fuzzy-picture { min-height: 220px; max-height: 55vh; margin: 0; display: grid; place-items: center; background: #e8e2d4; }
+    .fuzzy-picture img { display: block; max-width: 100%; width: auto; height: auto; max-height: 55vh; object-fit: contain; }
+    .fuzzy-caption { margin: 12px 0 0; color: var(--muted); text-align: center; font-size: .92rem; }
+    .fuzzy-empty { padding: 38px 20px; color: var(--muted); text-align: center; }
+    .fuzzy-empty strong { display: block; margin-bottom: 8px; color: var(--green-dark); font: 1.5rem var(--serif); }
+    @media (max-width: 520px) { .fuzzy-trigger { right: 12px; bottom: 12px; width: 98px; height: 92px; padding-top: 25px; font-size: .76rem; } .fuzzy-stage { grid-template-columns: 38px minmax(0,1fr) 38px; gap: 6px; } .fuzzy-nav { width: 38px; height: 38px; } .fuzzy-picture { min-height: 180px; } }
+    footer { padding: 24px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 30px, 720px); }
+      header { padding-top: 42px; }
+      main { padding: 20px 22px 8px; }
+      header > .fall-branch { top: 0; right: 8px; width: 126px; opacity: .45; }
+      header .shell { position: relative; }
+      .layout { display: block; padding-top: 0; }
+      nav { position: static; margin-bottom: 16px; padding: 16px 0 12px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+      nav ul { display: flex; gap: 5px; width: max-content; }
+      nav li { margin: 0; }
+      nav a { padding: 7px 10px; border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+      nav a:hover, nav a:focus-visible { border-left-color: transparent; border-bottom-color: var(--green); }
+      section { padding: 31px 0; }
+      .two-col { grid-template-columns: 1fr; gap: 22px; }
+      .week { grid-template-columns: repeat(2, 1fr); }
+      .day { min-height: 82px; }
+    }
+    @media (max-width: 440px) {
+      body { font-size: 16px; }
+      h1 { font-size: 3.2rem; }
+      .win-form { flex-direction: column; }
+      .win-form button { min-height: 46px; }
+      .tracker { padding: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the page</a>
+  <div class="topline" aria-hidden="true"></div>
+  <header>
+    <svg class="fall-branch" viewBox="0 0 260 190" aria-hidden="true">
+      <path d="M42 164C99 134 135 93 209 28" fill="none" stroke="#c9a66d" stroke-width="3" stroke-linecap="round"/>
+      <path d="M88 134C75 103 49 92 29 102c8 22 29 36 59 37M117 111c-2-30 12-53 35-59 8 25-1 47-29 65M151 83c8-28 31-41 54-35-2 25-20 42-49 45M181 56c18-21 42-24 59-9-11 21-32 30-57 20" fill="#b5794b" stroke="#e2bd7c" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M93 132 53 108m76 3 12-42m13 15 35-24m-8-4 47-9" fill="none" stroke="#ead4a7" stroke-width="1.5"/>
+    </svg>
+    <div class="shell">
+      <p class="eyebrow">A note from someone who cares about you</p>
+      <h1>Even a little counts.</h1>
+      <div class="hero-copy">
+        <p>Hey Sweetie, I have been thinking of ways to help you. I made this small site with all the variables accounted that I could think of. We can keep working on it. I know you hate AI so i only created the site with it. All the input I gave!! DW:)</p>
+        <p>I’m not writing this because I think you haven’t tried, or because I have a magic answer. I don’t want to argue you into optimism. I just want you to have something kind to come back to when your own thoughts are being rough with you.</p>
+      </div>
+      <div class="hero-note">
+        <span class="mark" aria-hidden="true">“</span>
+        <p>You don't have to do any of this. I thought it would help. I wanted to help. We can always work different ways and approaches. If you only want me to listen, I can do that as well</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell layout">
+    <nav aria-label="On this page">
+      <h2>Find a place</h2>
+      <ul>
+        <li><a href="#start">Start here</a></li>
+        <li><a href="#envy">Comparison</a></li>
+        <li><a href="#overthinking">Overthinking</a></li>
+        <li><a href="#action">Starting again</a></li>
+        <li><a href="#self-blame">Self-blame</a></li>
+        <li><a href="#week">A gentle week</a></li>
+        <li><a href="#wins">Keep the wins</a></li>
+        <li><a href="#support">A note from me</a></li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <section id="start">
+        <p class="eyebrow">First, make this smaller</p>
+        <h2>You only need the next few minutes.</h2>
+        <p class="lead">You don’t need to read this whole page. If everything feels like too much, choose one of these and stop there. I mean that. Stopping here is allowed.</p>
+        <ol class="path">
+          <li><strong>Notice what is happening.</strong><span>“I’m overwhelmed and my mind is telling me nothing will change.” Naming a thought doesn’t mean you agree with it.</span></li>
+          <li><strong>Make the next step tiny.</strong><span>Water. Sit somewhere with another person. Open the document. Put on shoes. One small action is enough to begin.</span></li>
+          <li><strong>Let another person know.</strong><span>You can say, “I don’t need advice right now. Could you just stay with me for a bit?”</span></li>
+        </ol>
+        <div class="prompt"><p><strong>If I were sitting with you right now,</strong> I wouldn’t ask you to map out your whole life. I’d ask whether you want water, company, quiet, or help with one small practical thing. You can ask me for any of those without making a case for why you deserve it.</p></div>
+      </section>
+
+      <section id="envy">
+        <p class="eyebrow">When comparison bites</p>
+        <h2>Wanting what someone else has doesn’t make me awful.</h2>
+        <p class="lead">I want to be confident, funny, attractive, wanted, financially secure, and proud of my work. Those wants make sense. It hurts to watch a friend get the attention, the offer, the body, or the ease I wish I had. I can admit that without making myself a bad person.</p>
+        <div class="two-col">
+          <div class="plain-block">
+            <h3>What I can remind myself</h3>
+            <ul class="checklist">
+              <li>The person getting attention is not taking away my chance to matter.</li>
+              <li>I see a slice of someone else’s life, not the whole thing.</li>
+              <li>I don’t need to be the funniest or most magnetic person in the room to be liked.</li>
+              <li>A salary or job title is information about circumstances and work; it is not a full measure of a person.</li>
+              <li>My body deserves basic care now, not only after it changes.</li>
+            </ul>
+          </div>
+          <div class="plain-block">
+            <h3>What I can try</h3>
+            <ul class="checklist">
+              <li>Name the want under the envy: “I want close friends,” “I want options,” or “I want to feel comfortable in my clothes.”</li>
+              <li>Choose one action that belongs to me: invite one person for coffee, ask about one job, or take a walk because it helps me feel present.</li>
+              <li>At the next hangout, give myself permission to listen and ask one real question. I don’t owe the group a performance.</li>
+              <li>When I catch myself insulting my body, switch to a neutral sentence: “This is my body today; I can feed it and move it kindly.”</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small-action"><b>Try now:</b> finish this sentence privately: “What I wish I had more of is…” Then write one action that takes ten minutes or less.</p>
+      </section>
+
+      <section id="overthinking">
+        <p class="eyebrow">When my mind runs ahead</p>
+        <h2>I can’t think my way into total certainty.</h2>
+        <p class="lead">My mind may be trying to protect me by rehearsing every conversation and predicting every bad ending. At a party, I start planning the joke before I’ve heard the whole conversation. About work, I leap from one salary number to the whole future of my family. It makes sense that I want to be prepared. But a thought can be loud without being a fact, and more thinking doesn’t always create more control.</p>
+        <h3>A short way through the loop</h3>
+        <ol>
+          <li><strong>Catch it:</strong> “I’m trying to figure out exactly what everyone thinks of me.”</li>
+          <li><strong>Sort it:</strong> Is there a real, useful action here, or am I asking for certainty no one can give?</li>
+          <li><strong>If there is an action:</strong> do the smallest useful part. Ask the question, send the message, check the information once.</li>
+          <li><strong>If there isn’t:</strong> take one slow breath out, notice the room, and return to the conversation or task. The worry may come back; I can return again too.</li>
+        </ol>
+        <div class="two-col">
+          <div class="plain-block">
+            <h3>With friends</h3>
+            <p>I can let a pause exist. I can say the ordinary thing I mean instead of searching for the perfect joke. I can look for one person to connect with, not proof that the whole group approves of me.</p>
+          </div>
+          <div class="plain-block">
+            <h3>About work and money</h3>
+            <p>I can write down what I know, what I don’t know, and one next piece of information to get. Maybe that is one job listing, one résumé line, or asking someone about a role. I don’t have to solve my family’s entire future tonight.</p>
+          </div>
+        </div>
+        <p class="small-action"><b>About drinking:</b> Feeling looser after a drink doesn’t prove I need alcohol to be likable. If alcohol is becoming the only way I can feel okay with people, I can tell someone I trust or a health professional.</p>
+      </section>
+
+      <section id="action">
+        <p class="eyebrow">When I stop after a missed day</p>
+        <h2>Restarting is part of doing it.</h2>
+        <p class="lead">Missing one workout or losing a routine can trigger “I always quit.” I know that voice can sound convincing, especially when I’m already tired. But one missed day is not a court ruling about my whole character. I can make the next step smaller instead of making the self-criticism bigger.</p>
+        <div class="two-col">
+          <div class="plain-block">
+            <h3>Movement without punishment</h3>
+            <p>Pick a version that feels almost too easy: put on shoes, stretch while the kettle heats, or walk for five minutes. I don’t have to make up for yesterday. If I miss it, the next chance is simply the next chance.</p>
+            <p><b>Make it concrete:</b> “After I brush my teeth tonight, I’ll stretch for two minutes.”</p>
+          </div>
+          <div class="plain-block">
+            <h3>When I’m stuck with the iPad</h3>
+            <p>I can put it face-down for two minutes, stand up, and get water. If I can’t do that yet, I can sit up or move it one arm’s length away. No lecture needed.</p>
+            <p><b>Make it concrete:</b> “When I notice I’m scrolling to disappear, I’ll stand up once.”</p>
+          </div>
+        </div>
+        <h3>A plan that survives imperfect days</h3>
+        <ul>
+          <li>Choose one action, not a new personality.</li>
+          <li>Attach it to something that already happens: after coffee, before a shower, when I get home.</li>
+          <li>Set the minimum so low that a tired version of me can do it.</li>
+          <li>Decide what restarting looks like before I miss a day: “At the next chance, I do the two-minute version.”</li>
+          <li>Count showing up, asking for help, and resting when needed as real choices too.</li>
+        </ul>
+        <p>The point is to take the action that is mine to take. I can care about the result without treating every result as proof of my worth.</p>
+      </section>
+
+      <section id="self-blame">
+        <p class="eyebrow">When I blame myself for everything</p>
+        <h2>A hard feeling is not my entire identity.</h2>
+        <p class="lead">“I’m not likable” sounds permanent. “I feel unwanted right now” is still painful, but it describes this moment instead of sentencing my whole future. I don’t have to replace it with fake positivity. I can use words that leave room for the facts to be more complicated. Maybe I’m lonely. Maybe I’m tired. Maybe this group wasn’t a fit tonight. None of those means I’m impossible to love.</p>
+        <div class="two-col">
+          <div class="plain-block">
+            <h3>Instead of a verdict</h3>
+            <p>“I’m bad at everything.”</p>
+            <p><b>Try:</b> “This part is hard for me today. What is one piece I can learn or ask about?”</p>
+          </div>
+          <div class="plain-block">
+            <h3>Instead of predicting failure</h3>
+            <p>“That won’t work. I know it.”</p>
+            <p><b>Try:</b> “I’m not convinced. Could I test a tiny version once and see what actually happens?”</p>
+          </div>
+        </div>
+        <p>There may be real reasons a suggestion feels unworkable. I can name those reasons and adjust the step. I don’t have to prove that it will work before trying, and trying once doesn’t sign me up forever. It is just information.</p>
+        <div class="prompt"><p><strong>When I’m being cruel to myself:</strong> “I’m having a painful thought. I can wait ten minutes before deciding it is the whole truth.” Then do something basic for my body or contact someone kind.</p></div>
+      </section>
+
+      <section id="week">
+        <p class="eyebrow">A possible first week</p>
+        <h2>A menu, not homework.</h2>
+        <p class="lead">These are examples, not a schedule to fail. Choose one thing on one day. Repeat it, change it, or skip it. There is no streak to protect. If you tell me which one feels least annoying, I’ll do it alongside you.</p>
+        <div class="week" aria-label="Optional small actions for a week">
+          <div class="day"><b>One day</b><span>Drink water and step outside for two minutes.</span></div>
+          <div class="day"><b>Another day</b><span>Send one honest text to a safe person.</span></div>
+          <div class="day"><b>Another day</b><span>Move gently for five minutes.</span></div>
+          <div class="day"><b>Another day</b><span>Look at one job or money question, then stop.</span></div>
+          <div class="day"><b>Another day</b><span>Ask a friend a question you actually care about.</span></div>
+          <div class="day"><b>Another day</b><span>Eat something or do one ordinary care task.</span></div>
+          <div class="day"><b>Any day</b><span>Rest, ask for help, or do nothing extra.</span></div>
+        </div>
+        <p>One small action will not instantly make everything okay. It can still be a small piece of evidence that I can respond to a hard moment. If a step doesn’t help, that is information about the step—not a verdict about me.</p>
+      </section>
+
+      <section id="wins">
+        <p class="eyebrow">A record without grades</p>
+        <h2>Keep the things I got through.</h2>
+        <p class="lead">This is not a productivity score. Save something you want to remember: “I answered a text,” “I made it through lunch,” “I went outside,” “I told the truth about how bad it felt.” A hard day doesn’t erase earlier efforts.</p>
+        <div class="action-buttons" aria-label="Add a small win">
+          <button type="button" data-win="I took a moment to pause">I paused</button>
+          <button type="button" data-win="I moved my body a little">I moved a little</button>
+          <button type="button" data-win="I reached out to someone">I reached out</button>
+          <button type="button" data-win="I did one practical thing">I did one practical thing</button>
+        </div>
+        <div class="tracker" aria-live="polite">
+          <p class="tracker-count" id="win-count">No wins saved yet.</p>
+          <p class="tracker-help">Saved only in this browser on this device. You can delete any entry.</p>
+          <form class="win-form" id="win-form">
+            <label for="win-input" hidden>Add something you did</label>
+            <input id="win-input" maxlength="180" placeholder="Something I did, however small…" autocomplete="off">
+            <button type="submit">Keep this</button>
+          </form>
+          <p id="save-status" role="status"></p>
+          <ul id="wins-list"></ul>
+        </div>
+      </section>
+
+      <section id="support">
+        <p class="eyebrow">You don’t have to do the hard part alone</p>
+        <h2>If all you can do is let someone sit beside you, that counts.</h2>
+        <p class="lead">You don’t owe me a polished explanation. You can send “Can you stay on the phone?”, “Can we go for a drive?”, or even just a dot if words feel like too much. I may not know how to fix the whole thing. I can listen, keep you company, and help with one practical next step.</p>
+        <p>And if this page feels like too much advice today, close it. We can talk about something ordinary, get food, or sit quietly. Your friendship is not a project I’m trying to optimize.</p>
+      </section>
+      <footer>
+        <p>I made this because I care about you. You don’t have to use it the right way, finish it, or show me what you save. I’m here outside the page too.</p>
+      </footer>
+    </main>
+  </div>
+  <button class="fuzzy-trigger" id="fuzzy-trigger" type="button" aria-haspopup="dialog" aria-controls="fuzzy-dialog">Fuzzy<br>Button</button>
+  <dialog class="fuzzy-dialog" id="fuzzy-dialog" aria-labelledby="fuzzy-title">
+    <div class="fuzzy-inner">
+      <div class="fuzzy-head">
+        <div><p class="eyebrow">A little puppy break</p><h2 id="fuzzy-title">Fuzzy Button</h2></div>
+        <button class="fuzzy-close" id="fuzzy-close" type="button" aria-label="Close puppy pictures">×</button>
+      </div>
+      <p class="fuzzy-intro">A few small, soft faces to look at for a minute. Use the arrows to go through them.</p>
+      <div id="fuzzy-viewer">
+        <div class="fuzzy-empty"><strong>Bring the puppies in</strong>Choose the puppy photos from your device to make your little gallery.</div>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const STORAGE_KEY = "even-a-little-counts-wins-v2";
+      const form = document.getElementById("win-form");
+      const input = document.getElementById("win-input");
+      const list = document.getElementById("wins-list");
+      const count = document.getElementById("win-count");
+      const status = document.getElementById("save-status");
+      let wins = [];
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(wins));
+          return true;
+        } catch (_) {
+          status.textContent = "This browser could not save the list. You can still write the moment somewhere else.";
+          return false;
+        }
+      }
+
+      function render() {
+        count.textContent = wins.length
+          ? `${wins.length} ${wins.length === 1 ? "thing" : "things"} kept`
+          : "No wins saved yet.";
+        list.replaceChildren();
+        wins.forEach((win, index) => {
+          const item = document.createElement("li");
+          item.append(document.createTextNode(win));
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "remove-win";
+          remove.textContent = "Remove";
+          remove.setAttribute("aria-label", `Remove: ${win}`);
+          remove.addEventListener("click", () => {
+            wins.splice(index, 1);
+            persist();
+            render();
+            status.textContent = "Entry removed.";
+          });
+          item.append(remove);
+          list.append(item);
+        });
+      }
+
+      function addWin(value) {
+        const clean = value.trim();
+        if (!clean) return;
+        wins.unshift(clean);
+        wins = wins.slice(0, 40);
+        if (persist()) status.textContent = "Kept on this device.";
+        render();
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(saved)) wins = saved.filter((x) => typeof x === "string").slice(0, 40);
+      } catch (_) {
+        status.textContent = "The saved list could not be read in this browser.";
+      }
+      render();
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const value = input.value;
+        if (!value.trim()) {
+          status.textContent = "Write a few words first, if you want to keep something.";
+          input.focus();
+          return;
+        }
+        addWin(value);
+        input.value = "";
+      });
+      document.querySelectorAll("[data-win]").forEach((button) => {
+        button.addEventListener("click", () => addWin(button.dataset.win));
+      });
+
+      const fuzzyDialog = document.getElementById("fuzzy-dialog");
+      const fuzzyViewer = document.getElementById("fuzzy-viewer");
+      const puppyPictures = [
+        "User attachment.png",
+        "User attachment1.png",
+        "User attachment2.png",
+        "User attachment3.png",
+        "4.png",
+        "User attachment5.png",
+        "User attachment6.png",
+        "User attachment7.png",
+        "User attachment8.png",
+        "images.jpeg",
+        "images (1).jpeg",
+        "images (2).jpeg",
+        "images (3).jpeg",
+        "images (4).jpeg",
+        "images (5).jpeg",
+        "images (6).jpeg",
+        "images (7).jpeg"
+      ];
+      let fuzzyIndex = 0;
+      let fuzzyUrls = puppyPictures.map((file) => ({ url: encodeURI(file) }));
+
+      function renderFuzzy() {
+        fuzzyViewer.replaceChildren();
+        if (!fuzzyUrls.length) {
+          const empty = document.createElement("div");
+          empty.className = "fuzzy-empty";
+          empty.innerHTML = "<strong>Bring the puppies in</strong>Choose the puppy photos from your device to make your little gallery.";
+          fuzzyViewer.append(empty);
+          return;
+        }
+        const stage = document.createElement("div");
+        stage.className = "fuzzy-stage";
+        const previous = document.createElement("button");
+        previous.type = "button";
+        previous.className = "fuzzy-nav";
+        previous.textContent = "‹";
+        previous.setAttribute("aria-label", "Previous puppy picture");
+        previous.addEventListener("click", () => { fuzzyIndex = (fuzzyIndex - 1 + fuzzyUrls.length) % fuzzyUrls.length; renderFuzzy(); });
+        const figure = document.createElement("figure");
+        figure.className = "fuzzy-picture";
+        const image = document.createElement("img");
+        image.src = fuzzyUrls[fuzzyIndex].url;
+        image.alt = `Puppy picture ${fuzzyIndex + 1} of ${fuzzyUrls.length}`;
+        figure.append(image);
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "fuzzy-nav";
+        next.textContent = "›";
+        next.setAttribute("aria-label", "Next puppy picture");
+        next.addEventListener("click", () => { fuzzyIndex = (fuzzyIndex + 1) % fuzzyUrls.length; renderFuzzy(); });
+        stage.append(previous, figure, next);
+        const caption = document.createElement("p");
+        caption.className = "fuzzy-caption";
+        caption.textContent = `${fuzzyIndex + 1} of ${fuzzyUrls.length}`;
+        fuzzyViewer.append(stage, caption);
+      }
+
+      renderFuzzy();
+      document.getElementById("fuzzy-trigger").addEventListener("click", () => fuzzyDialog.showModal());
+      document.getElementById("fuzzy-close").addEventListener("click", () => fuzzyDialog.close());
+      fuzzyDialog.addEventListener("click", (event) => { if (event.target === fuzzyDialog) fuzzyDialog.close(); });
+    })();
+  </script>
+</body>
+</html>
